@@ -1,0 +1,35 @@
+version: "3.9"
+
+services:
+  rag-greeting-api:
+    build: .
+    container_name: rag-greeting-api
+    restart: unless-stopped
+    ports:
+      - "5004:5004"
+    environment:
+      # Qdrant 연결
+      QDRANT_URL: "http://qdrant-rag:6333"
+      QDRANT_COLLECTION: "documents"
+
+      # 임베딩
+      EMBED_MODEL: "intfloat/multilingual-e5-large-instruct"
+      EMBED_DEVICE: "cuda"
+
+      # LLM(OpenAI 호환)
+      LLM_BASE_URL: "http://192.168.0.201:30020/v1"
+      LLM_MODEL: "/mnt/ssd16tb/gpt-oss-120b-bf16"
+
+      # RAG 설정
+      QDRANT_TOP_K: "5"
+      LLM_TEMPERATURE: "0.4"
+      LLM_MAX_TOKENS: "1024"
+
+    networks:
+      - rag-net
+
+# 기존 Qdrant 컨테이너(qdrant-rag)가 물려있는 네트워크 사용
+networks:
+  rag-net:
+    external: true
+

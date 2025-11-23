@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+
+# Env
+.env
+.env.local
+*.env
+
+# Virtual environments
+venv/
+.venv/
+
+# Torch / Sentence transformers cache
+~/.cache/
+.cache/
+*.lock
+
+# Model files (절대 업로드 금지)
+*.pt
+*.bin
+*.safetensors
+*.ckpt
+
+# Docker
+*.log
+docker-data/
+data/
+tmp/
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build
+dist/
+build/
+
+app/config.py
+
+
